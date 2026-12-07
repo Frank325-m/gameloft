@@ -9,5 +9,6 @@
 ## 游戏设计文档
 
 - [泡泡小怪兽：玩法、手势交互与技术设计](../games/bubble-monster/DESIGN.md)
+- [植物大战僵尸：塔防原型设计](./superpowers/specs/2026-12-07-plants-vs-zombies-design.md)
 
 新增项目通用文档时放在 `docs/` 并在此登记；新增游戏时将其设计文档放在 `games/<游戏名>/DESIGN.md`，并在此添加入口。

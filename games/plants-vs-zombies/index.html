@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#152f24" />
+  <title>植物大战僵尸 · 草坪保卫战</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar"><a href="../../index.html" class="back">← 返回游戏集</a><span>THE LAWN DEFENSE / 02</span><button id="sound-button" class="quiet" type="button">游戏说明</button></header>
+    <div class="headline"><div><span class="eyebrow">DAYTIME · FRONT YARD</span><h1>植物大战<span>僵尸</span></h1><p>阳光是你的武器。守住每一条草坪，别让僵尸靠近家门。</p></div><div class="sun-total"><span>阳光储备</span><strong id="sun-count">150</strong><small>点击草坪上的阳光收集</small></div></div>
+    <section class="game-layout" aria-label="植物大战僵尸游戏区域">
+      <aside class="sidebar"><div class="sidebar-title"><span>植物图鉴</span><small>选择后点击草坪种植</small></div><div id="plant-cards" class="plant-cards">
+        <button class="plant-card" data-plant="sunflower" type="button"><img src="assets/sunflower.png" alt="" /><span><b>向日葵</b><small>每隔一会儿产生阳光</small></span><em>☀ 50</em></button>
+        <button class="plant-card" data-plant="peashooter" type="button"><img src="assets/peashooter.png" alt="" /><span><b>豌豆射手</b><small>攻击同一路的僵尸</small></span><em>☀ 100</em></button>
+        <button class="plant-card" data-plant="wallNut" type="button"><img src="assets/wall-nut.png" alt="" /><span><b>坚果墙</b><small>挡住僵尸的脚步</small></span><em>☀ 50</em></button>
+      </div><div class="tip"><span>小提示</span><p>先种向日葵积攒阳光，再用豌豆射手和坚果墙组合防守。</p></div></aside>
+      <div class="board-column"><div class="board-top"><span id="wave-label">第 1 / 3 波</span><span id="message" role="status">准备好守护草坪了吗？</span><button id="pause-button" type="button">暂停</button><button id="restart-button" type="button">重来</button></div><div class="board-scroll"><div class="board-wrap"><canvas id="game-canvas" width="948" height="625" aria-label="五行九列草坪，选择植物后点击格子种植"></canvas></div><div id="screen-title" class="overlay"><div class="overlay-panel"><span class="eyebrow">THE LAWN NEEDS YOU</span><h2>花园守卫战</h2><p>收集阳光，种下植物，守住 3 波僵尸进攻。</p><button id="start-button" class="primary" type="button">开始守卫草坪 →</button><small>鼠标和触屏均可游玩</small></div></div><div id="screen-result" class="overlay hidden"><div class="overlay-panel"><span class="eyebrow">GAME OVER</span><h2 id="result-title">防守成功！</h2><p id="result-text"></p><button id="again-button" class="primary" type="button">再玩一次 →</button></div></div></div></div><div class="board-bottom"><span>01 · 选择植物</span><span>02 · 点击格子种植</span><span>03 · 点击阳光收集</span></div></div>
+    </section>
+    <footer>仅供本地个人游玩原型使用 · 角色图像权利归其各自权利人所有</footer>
+  </main>
+  <script type="module" src="src/main.mjs"></script>
+</body>
+</html>

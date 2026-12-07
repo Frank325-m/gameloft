@@ -36,6 +36,14 @@ h3 { margin-top: 22px; font-size: clamp(34px, 4vw, 52px); letter-spacing: -.05em
 .play-button:hover, .play-button:focus-visible { transform: translate(3px, 3px); box-shadow: 2px 2px 0 #29352b; }
 .play-button:focus-visible { outline: 3px solid #f4b52b; outline-offset: 5px; }
 footer { margin-top: 64px; color: #64735d; font-size: 12px; }
+.pvz-art { background: linear-gradient(#96cdd1 0 38%, #8fb954 38% 65%, #78a54a 65%); }
+.pvz-art::after { content: ''; position: absolute; inset: 38% 0 0; background: repeating-linear-gradient(0deg, transparent 0 57px, #526e3b55 58px 60px); }
+.pvz-art img { position: absolute; z-index: 1; object-fit: contain; filter: drop-shadow(7px 12px 4px #183b2377); }
+.art-peashooter { width: 33%; height: 58%; left: 13%; bottom: 3%; }
+.art-zombie { width: 34%; height: 77%; right: 8%; bottom: 1%; }
+.art-sun { position: absolute; top: 8%; right: 18%; width: 70px; height: 70px; border-radius: 50%; background: #f9e08a; box-shadow: 0 0 0 12px #fff4a655,0 0 45px #fff9a6; }
+.pvz-card .tag { background: #d9e6a0; }
+.pvz-card .play-button { background: #689653; }
 @media (max-width: 700px) {
   .playground { width: min(100% - 32px, 540px); padding-top: 52px; }
   .spark { right: -30px; top: -18px; }
