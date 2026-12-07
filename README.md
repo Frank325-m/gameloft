@@ -4,7 +4,7 @@
 
 ## 运行
 
-需要 Python 3 和支持摄像头的现代浏览器（推荐 Chrome、Edge 或 Safari）。在项目根目录执行：
+需要 Python 3 和现代浏览器（推荐 Chrome、Edge 或 Safari）；只有游玩泡泡小怪兽的手势模式时才需要摄像头。在项目根目录执行：
 
 ```bash
 ./start.sh       # 默认端口 8000；也可以执行 ./start.sh 9000
@@ -17,7 +17,7 @@
 - 如果没有摄像头、拒绝授权或初始化失败，游戏会自动切换为鼠标 / 触屏模式。
 - 访问 `http://localhost:8000/games/bubble-monster/?debug` 可查看泡泡小怪兽的帧率与手势数值。
 
-## 玩法
+## 泡泡小怪兽玩法
 
 首次进入请点击「我准备好啦」，在首页选择简单、普通或困难难度及玩法模式，然后点击「开始游戏」。首次游玩需完成打爆 3 个泡泡的教学；正式游戏每局 60 秒。
 
@@ -29,7 +29,7 @@
 
 ## 植物大战僵尸 · 草坪保卫战
 
-从首页进入，或访问 `http://localhost:8000/games/plants-vs-zombies/`。用鼠标或触屏选择向日葵、豌豆射手、坚果墙，点击草坪空格种植；点击落下的阳光补充资源，防守三波僵尸。可暂停、重新开始，也可返回游戏集。角色图片放在游戏的 `assets/` 目录，来源见 [素材清单](./games/plants-vs-zombies/assets/README.md)。这些原版角色形象仅供本地个人原型使用，未确认公开再分发或商业授权。
+从首页进入，或访问 `http://localhost:8000/games/plants-vs-zombies/`。在 5 行 9 列草坪上选择植物并点击空格种植，点击阳光补充资源，守住三波僵尸。详细操作、植物费用、胜负条件及素材限制见 [植物大战僵尸游玩说明](./docs/plants-vs-zombies-guide.md)。角色图片来源另见 [素材清单](./games/plants-vs-zombies/assets/README.md)；这些原版角色形象仅用于本地个人原型，未确认公开再分发或商业授权。
 
 ## 调参
 
@@ -44,4 +44,5 @@
 - `shared/vendor/`：随项目提供的手势识别运行文件和模型，供离线使用。
 - `start.sh`：使用 Python 3 启动本地 HTTP 服务。
 - `games/bubble-monster/DESIGN.md`：泡泡小怪兽的玩法规则与架构设计。
-- `docs/index.md`：项目级文档索引，集中导航运行说明与各游戏设计文档。
+- `docs/index.md`：项目级文档索引，集中导航运行说明、游玩指南与各游戏设计文档。
+- `docs/plants-vs-zombies-guide.md`：植物大战僵尸的操作、规则和素材使用说明。

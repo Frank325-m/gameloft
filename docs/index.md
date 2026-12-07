@@ -5,6 +5,7 @@
 ## 项目级文档
 
 - [README：运行、玩法与目录结构](../README.md)
+- [植物大战僵尸：游玩说明、操作与素材限制](./plants-vs-zombies-guide.md)
 
 ## 游戏设计文档
 
