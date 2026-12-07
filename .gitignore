@@ -1,0 +1,12 @@
+# 操作系统与编辑器生成文件
+.DS_Store
+.idea/
+.vscode/
+
+# Python 本地环境与缓存
+__pycache__/
+*.py[cod]
+.venv/
+
+# 本地生成的输出
+outputs/

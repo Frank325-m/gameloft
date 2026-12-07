@@ -1,8 +1,7 @@
-import { HandLandmarker, FilesetResolver } from '../vendor/mediapipe/vision_bundle.mjs';
-import { CAMERA } from './config.js';
+import { HandLandmarker, FilesetResolver } from './vendor/mediapipe/vision_bundle.mjs';
 
-const WASM_PATH = './vendor/mediapipe/wasm';
-const MODEL_PATH = './vendor/models/hand_landmarker.task';
+const WASM_PATH = new URL('./vendor/mediapipe/wasm', import.meta.url).href;
+const MODEL_PATH = new URL('./vendor/models/hand_landmarker.task', import.meta.url).href;
 
 export class HandTracker {
   constructor() {
@@ -16,10 +15,10 @@ export class HandTracker {
     return !!this.landmarker;
   }
 
-  async init(video) {
+  async init(video, camera) {
     this.stream = await navigator.mediaDevices.getUserMedia({
       audio: false,
-      video: { facingMode: 'user', width: { ideal: CAMERA.width }, height: { ideal: CAMERA.height } },
+      video: { facingMode: 'user', width: { ideal: camera.width }, height: { ideal: camera.height } },
     });
     video.srcObject = this.stream;
     await video.play();

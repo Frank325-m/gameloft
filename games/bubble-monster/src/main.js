@@ -1,11 +1,11 @@
-import { GAME, GESTURE, DIFFICULTY } from './config.js';
-import { HandTracker } from './hand-tracker.js';
+import { GAME, GESTURE, DIFFICULTY, CAMERA } from './config.js';
+import { HandTracker } from '../../../shared/hand-tracker.js';
 import { GestureEngine } from './gesture.js';
 import { Input } from './input.js';
 import { Game } from './game.js';
 import { drawCrosshair } from './entities.js';
 import { UI } from './ui.js';
-import { Audio } from './audio.js';
+import { Audio } from '../../../shared/audio.js';
 
 const $ = (id) => document.getElementById(id);
 const video = $('video');
@@ -329,7 +329,7 @@ async function boot() {
     $('welcome-text').textContent = '这个浏览器用不了摄像头，我们用鼠标 / 触屏来玩吧！';
   } else {
     try {
-      await tracker.init(video);
+      await tracker.init(video, CAMERA);
       cameraOk = true;
     } catch (err) {
       console.warn('摄像头/模型初始化失败', err);

@@ -2,102 +2,41 @@
 <html lang="zh-CN">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no" />
-  <title>泡泡小怪兽 · 手势射击</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#fff3db" />
+  <title>小小游乐场 · 游戏集</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
-  <video id="video" playsinline muted></video>
-  <canvas id="canvas"></canvas>
-  <canvas id="cross"></canvas>
+  <main class="playground">
+    <header class="intro">
+      <span class="eyebrow">THE LITTLE ARCADE / 01</span>
+      <h1>小小<span>游乐场</span><span class="spark" aria-hidden="true">✳</span></h1>
+      <p>今天想玩什么？选一个小游戏，马上出发。</p>
+    </header>
 
-  <div id="hud" class="hidden">
-    <div class="pill" id="hud-score">⭐ <b>0</b></div>
-    <div class="pill" id="hud-combo">连击 <b>0</b></div>
-    <div class="pill" id="hud-time">⏰ <b>60</b></div>
-  </div>
-
-  <div id="gesture-badge" class="hidden"><span id="badge-icon">☝️</span><small id="badge-text">瞄准</small></div>
-  <div id="debug" class="hidden"></div>
-  <div id="toast"></div>
-
-  <!-- 加载中 -->
-  <section class="screen active" id="screen-loading">
-    <h1>🫧 泡泡小怪兽</h1>
-    <p class="big" id="loading-text">正在打开小眼睛（摄像头）…</p>
-    <div class="spinner"></div>
-  </section>
-
-  <!-- 欢迎：需要一次真实点击来开启声音 -->
-  <section class="screen" id="screen-welcome">
-    <h1>🫧 泡泡小怪兽</h1>
-    <p class="big" id="welcome-text">用小手指一指，把泡泡打爆吧！</p>
-    <button class="btn primary" id="btn-welcome" data-real="1">👋 我准备好啦</button>
-    <p class="hint">（请爸爸妈妈帮忙点一下这个按钮）</p>
-  </section>
-
-  <!-- 首页 -->
-  <section class="screen" id="screen-title">
-    <h1>🫧 泡泡小怪兽</h1>
-    <p class="big">把准星 ⭕ 停在按钮上，等一小会儿就能点击哦</p>
-    <button class="btn primary huge" id="btn-start">▶ 开始游戏</button>
-    <div class="row">
-      <span class="label">难度</span>
-      <button class="btn small" data-diff="easy">🐣 简单</button>
-      <button class="btn small" data-diff="normal">🐥 普通</button>
-      <button class="btn small" data-diff="hard">🦅 困难</button>
-    </div>
-    <div class="row">
-      <span class="label">玩法</span>
-      <button class="btn small" data-mode="gun">🔫 手指枪</button>
-      <button class="btn small" data-mode="dwell">⏱ 停一停就射</button>
-      <button class="btn small" data-mode="mouse">🖱 鼠标/触屏</button>
-      <button class="btn small" id="btn-mute">🔊 声音</button>
-    </div>
-    <p class="hint" id="best-text"></p>
-    <p class="hint">☝️ 食指指向屏幕瞄准　👍 拇指一扣发射</p>
-  </section>
-
-  <!-- 教学提示 -->
-  <section class="screen overlay" id="screen-tutorial">
-    <div class="tutorial-card">
-      <div class="steps">
-        <div><span>☝️</span>食指指一指</div>
-        <div class="arrow">→</div>
-        <div><span>👍</span>拇指一扣</div>
-        <div class="arrow">→</div>
-        <div><span>💥</span>啪！</div>
+    <section class="games" aria-labelledby="games-title">
+      <div class="section-heading">
+        <h2 id="games-title">游戏清单</h2>
+        <span class="count">01 / 精彩游戏</span>
       </div>
-      <p id="tutorial-text">打爆 3 个泡泡就可以开始啦（<b id="tutorial-left">3</b>）</p>
-    </div>
-  </section>
-
-  <!-- 暂停 -->
-  <section class="screen overlay center" id="screen-paused">
-    <div class="tutorial-card">
-      <h2 id="pause-title">把小手伸到镜头前哦 ✋</h2>
-      <p id="pause-text">靠近一点、开灯亮一点，游戏就会继续～</p>
-    </div>
-  </section>
-
-  <!-- 结算 -->
-  <section class="screen" id="screen-result">
-    <h1 id="result-title">太棒啦！</h1>
-    <div class="stars" id="result-stars">★★★</div>
-    <div class="result-grid">
-      <div><small>得分</small><b id="res-score">0</b></div>
-      <div><small>最高连击</small><b id="res-combo">0</b></div>
-      <div><small>命中率</small><b id="res-acc">0%</b></div>
-    </div>
-    <p class="big" id="result-msg"></p>
-    <p class="hint" id="result-best"></p>
-    <p class="hint" id="result-rest"></p>
-    <div class="row">
-      <button class="btn primary" id="btn-again">🔁 再玩一次</button>
-      <button class="btn" id="btn-home">🏠 回首页</button>
-    </div>
-  </section>
-
-  <script type="module" src="src/main.js"></script>
+      <article class="game-card">
+        <div class="card-art" aria-hidden="true">
+          <span class="bubble bubble-one"></span>
+          <span class="bubble bubble-two"></span>
+          <span class="bubble bubble-three"></span>
+          <span class="bubble bubble-four"></span>
+          <span class="aim">◎</span>
+        </div>
+        <div class="card-content">
+          <span class="tag">手势 · 鼠标 · 触屏</span>
+          <h3>泡泡小怪兽</h3>
+          <p>举起手指瞄准，把飘上来的泡泡怪兽统统打爆！没有摄像头，也可以轻松玩。</p>
+          <a class="play-button" href="games/bubble-monster/index.html">开始游戏 <span aria-hidden="true">↗</span></a>
+        </div>
+      </article>
+    </section>
+    <footer>找个舒服的位置，准备开玩吧。</footer>
+  </main>
 </body>
 </html>
