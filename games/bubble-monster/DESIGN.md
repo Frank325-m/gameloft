@@ -150,7 +150,7 @@ stateDiagram-v2
 
 | 部分 | 选择 | 理由 |
 | --- | --- | --- |
-| 手部识别 | `@mediapipe/tasks-vision` 1.3.0 **HandLandmarker**（本地 `vendor/`） | 浏览器端、精度高、离线可用 |
+| 手部识别 | `@mediapipe/tasks-vision` 1.3.0 **HandLandmarker**（本地 `shared/vendor/`） | 浏览器端、精度高、离线可用 |
 | 渲染 | Canvas 2D | 泡泡与粒子数量少，足够流畅，零依赖 |
 | 音效 | WebAudio 合成 | 无需音频资源文件 |
 | 界面 | 原生 HTML + CSS（大按钮、圆角、明亮色） | 无需构建 |
@@ -161,24 +161,27 @@ stateDiagram-v2
 
 ```
 gameloft/
-├── DESIGN.md                 本文档
-├── README.md                 运行说明
-├── index.html                页面骨架（画布、各界面层）
-├── style.css                 样式
-├── start.sh                  一键启动脚本
-├── src/
-│   ├── main.js               入口：状态机、主循环、模块装配
-│   ├── config.js             所有可调参数（难度/手势阈值/概率）
-│   ├── hand-tracker.js       摄像头 + HandLandmarker 封装，输出关键点
-│   ├── gesture.js            关键点 → 准星坐标 + 发射事件（平滑/滞回/回溯）
-│   ├── input.js              输入抽象：手势 / 停留自动发射 / 鼠标，统一产出 {x,y,visible} 与 fire 事件
-│   ├── game.js               游戏规则：生成、命中、连击、计分、计时
-│   ├── entities.js           Bubble / Particle / Star 的更新与绘制
-│   ├── ui.js                 DOM 界面：首页/教学/结算、悬停确认按钮
-│   └── audio.js              WebAudio 音效
-└── vendor/
-    ├── mediapipe/            vision_bundle.mjs + wasm/
-    └── models/hand_landmarker.task
+├── README.md                      项目运行说明
+├── docs/index.md                  项目文档索引
+├── index.html                     游戏集入口
+├── style.css                      游戏集样式
+├── start.sh                       本地服务启动脚本
+├── games/bubble-monster/
+│   ├── DESIGN.md                  本文档
+│   ├── index.html                 游戏页面（画布、各界面层）
+│   ├── style.css                  游戏样式
+│   └── src/
+│       ├── main.js                状态机、主循环、模块装配
+│       ├── config.js              难度、手势阈值和概率等参数
+│       ├── gesture.js             关键点 → 准星坐标与发射事件
+│       ├── input.js               手势、停留发射与鼠标/触屏输入
+│       ├── game.js                生成、命中、连击、计分和计时
+│       ├── entities.js            泡泡、粒子和星星绘制
+│       └── ui.js                  游戏界面与悬停交互
+└── shared/
+    ├── hand-tracker.js            摄像头与 HandLandmarker 封装
+    ├── audio.js                   WebAudio 音效
+    └── vendor/                    手势识别库、WASM 和模型
 ```
 
 ### 4.3 模块关系
@@ -203,8 +206,8 @@ flowchart LR
 ```js
 // hand-tracker.js
 class HandTracker {
-  async init(videoEl)            // 申请摄像头、加载模型（GPU 失败自动回退 CPU）
-  detect(nowMs) -> landmarks[21] | null   // 同一帧不重复推理
+  async init(videoEl, camera)    // 申请摄像头、加载模型（GPU 失败自动回退 CPU）
+  detect(videoEl, nowMs) -> landmarks[21] | null   // 输出当前帧手部关键点
 }
 
 // gesture.js
@@ -235,7 +238,7 @@ class Game {
 
 ### 4.6 性能目标
 
-- 摄像头 640×480，`numHands = 1`，GPU delegate 优先。
+- 摄像头期望分辨率 960×540，`numHands = 1`，GPU delegate 优先。
 - 目标 ≥ 30 FPS；手势延迟 < 100ms。
 - 粒子数量上限 300，超出丢弃最旧。
 
@@ -282,7 +285,7 @@ class Game {
 
 ## 7. 验收标准
 
-1. `./start.sh` 启动后，浏览器打开 `http://localhost:8000` 可在**断网**情况下运行。
+1. 在仓库根目录运行 `./start.sh`，浏览器打开 `http://localhost:8000`，从游戏集入口进入本游戏后可在**断网**情况下运行。
 2. 允许摄像头后，伸出食指，准星跟随流畅，无明显抖动。
 3. 拇指「扣扳机」可稳定触发发射，**不会连发**，冷却内的重复动作被忽略。
 4. 一局 60 秒可完整进行，结算页数据正确（得分、连击、星级）。
